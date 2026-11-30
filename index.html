@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Grapevine Institute | A Black Community Economic Think Tank</title>
+<meta name="description" content="A Black community economic think tank proposing solutions to systemic economic barriers, built from within the community. Since 2023.">
+<meta name="theme-color" content="#EFE6D6">
+<link rel="icon" type="image/png" href="assets/elephant.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..600&amp;family=Libre+Franklin:wght@400..600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/shared.css">
+<style>
+.hero{position:relative;overflow:hidden;background:#2B241D;color:#F5EEE2}
+.slides{position:absolute;inset:0}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease;display:flex;align-items:center;justify-content:flex-end;padding:0 max(72px, calc((100% - 1200px) / 2 + 80px)) 0 0;box-sizing:border-box}
+.slide[data-on="true"]{opacity:1}
+.slide-ph{font:400 14px/1.5 var(--sans);color:rgba(245,238,226,.85);max-width:22ch;text-align:right}
+.shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,16,12,.84) 0%,rgba(20,16,12,.74) 52%,rgba(20,16,12,.38) 100%)}
+.hero-in{position:relative;padding:28px 0}
+.frame{border:1px solid rgba(232,179,42,.75);outline:1px solid rgba(232,179,42,.35);outline-offset:-8px;min-height:640px;display:flex;flex-direction:column;justify-content:center;padding:72px;box-sizing:border-box}
+.hero h1{margin:0 0 22px;font:400 clamp(42px,5.4vw,74px)/1.04 var(--serif);letter-spacing:-0.022em;color:#F5EEE2;max-width:16ch;text-wrap:balance}
+.hero-tag{display:flex;align-items:center;gap:12px;margin:0 0 18px;font:600 13px/1.4 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#EFE6D6}
+.hero-tag::before{content:"";width:28px;height:2px;background:#E8B32A;flex:none}
+.hero-lede{margin:0 0 36px;font:400 19px/1.6 var(--sans);color:#EDE5D6;max-width:46ch}
+.btn-light{background:#F5EEE2;color:#0E4D2C;border-color:#F5EEE2}
+.btn-light:hover{background:#9E2A1F;border-color:#9E2A1F;color:#F5EEE2}
+.btn-line{background:transparent;color:#F5EEE2;border-color:rgba(245,238,226,.75)}
+.btn-line:hover{background:#9E2A1F;border-color:#9E2A1F;color:#F5EEE2}
+.controls{display:flex;align-items:center;gap:16px;margin-top:56px}
+.ctl{height:44px;padding:0 16px;border-radius:3px;border:1px solid rgba(245,238,226,.6);background:transparent;color:#F5EEE2;font:500 14px/1 var(--sans);cursor:pointer;transition:border-color .16s ease,color .16s ease}
+.ctl:hover{border-color:#9E2A1F;color:#F5EEE2;background:#9E2A1F}
+.dots{display:flex;gap:4px}
+.dot{width:44px;height:44px;border:0;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.dot span{width:22px;height:3px;border-radius:2px;background:rgba(245,238,226,.45);transition:background-color .3s ease}
+.dot:hover span{background:#C9473A}
+.dot[aria-current="true"] span{background:#E8B32A}
+.wh{margin:0;font:400 clamp(30px,3.9vw,54px)/1.28 var(--serif);letter-spacing:-0.015em;color:#1F1A15}
+.wh-line{display:block;text-wrap:balance}
+.wh-line + .wh-line{margin-top:.18em}
+@supports (animation-timeline: view()){
+  .wh .w{color:#7C7064;animation:inked linear both;animation-timeline:view()}
+}
+@keyframes inked{to{color:var(--to)}}
+.strip{display:flex;gap:10px;height:460px}
+.tile{flex:1 1 0;min-width:0;border-radius:2px;overflow:hidden;display:flex;align-items:flex-end;padding:16px;box-sizing:border-box;transition:flex-grow .32s var(--ease)}
+.tile{position:relative}
+.tile-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+@media (hover:hover) and (pointer:fine){.tile:hover .tile-img{transform:scale(1.03)}}
+.tile-cap{position:relative;z-index:1;background:#F5EEE2;padding:10px 14px;border-radius:2px;display:flex;flex-direction:column;gap:3px;max-width:100%;box-sizing:border-box}
+.tile-name{font:600 18px/1.2 var(--serif);color:#1F1A15}
+.tile-more{font:400 14px/1.3 var(--sans);color:#5A4B3B;white-space:nowrap;opacity:0;max-height:0;transition:opacity .3s ease,max-height .4s var(--ease)}
+@media (hover:hover) and (pointer:fine){.tile:hover{flex-grow:2.6;transition-duration:.42s}.tile:hover .tile-more{opacity:1;max-height:24px;transition-delay:.1s}}
+.tile:focus-visible{flex-grow:2.6}
+.tile:focus-visible .tile-more{opacity:1;max-height:24px}
+.plate{background:#CDBB9C;border-radius:2px;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;box-sizing:border-box;font:400 15px/1.5 var(--sans);color:#1F1A15}
+@media (max-width:900px){
+  .nav{order:3;width:100%;margin-left:0;overflow-x:auto;gap:18px}
+  .brand-tag{display:none}
+  .frame{padding:48px 28px;min-height:560px}
+  .shade{background:rgba(20,16,12,.76)}
+}
+@media (max-width:700px){
+  .wrap{padding:0 20px}
+  .brand{flex:1 1 0;min-width:0;gap:10px}
+  .nav{gap:12px;justify-content:space-between}
+  .coin{width:48px;height:48px;padding:3px}
+  .brand-name{font-size:17px}
+  .btn-sm{padding:0 16px}
+  .nav a{font-size:14px}
+  .strip{flex-direction:column;height:auto}
+  .tile{flex:none;height:104px}
+  .tile-more{opacity:1;max-height:24px}
+  .hero-actions .btn{width:100%}
+  .slide{align-items:flex-end;padding:0 32px 40px 0}
+  .slide-ph{display:none}
+}
+@media (prefers-reduced-motion: reduce){
+  .enter{animation:none}
+  .wh .w{animation:none !important;color:var(--to) !important}
+  .tile,.tile-more,.btn,.nav a,.slide,.ctl,.dot span{transition:none}
+}
+</style>
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<div style="background: #EFE6D6; color: #1F1A15; font-family: var(--sans); font-size: 18px; line-height: 1.6">
+
+<header class="mast">
+<div class="wrap mast-in">
+<a href="index.html" class="brand">
+<span class="coin"><span class="coin-in"><img src="assets/elephant.png" alt=""></span></span>
+<span class="brand-txt"><span class="brand-name">The Grapevine Institute</span><span class="brand-tag">A Black Community Economic Think Tank · Since 2023</span></span>
+</a>
+<nav class="nav" aria-label="Main">
+<a href="index.html" aria-current="page">Home</a>
+<a href="bulletin-board.html">Bulletin Board</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+</nav>
+<a href="donations.html" class="btn btn-sm">Donate</a>
+</div>
+</header>
+
+<main>
+<section class="hero" aria-label="Introduction">
+<div class="slides" aria-hidden="true">
+
+<div class="slide" data-on="true" style="background: #5E4E3D"><img class="slide-img" src="assets/125th_street_NY_1.png" alt="125th Street Harlem, NY"></div>
+
+<div class="slide" data-on="false" style="background: #4B3F33"><span class="slide-ph"><img class="slide-img" src="assets/125th_street_NY_1.png" alt="125th Street Harlem, NY"></span></div>
+
+<div class="slide" data-on="false" style="background: #6B5844"><span class="slide-ph">[ Photo 3 of 5: Black community life, to come from TGI ]</span></div>
+
+<div class="slide" data-on="false" style="background: #3F362D"><span class="slide-ph">[ Photo 4 of 5: Black community life, to come from TGI ]</span></div>
+
+<div class="slide" data-on="false" style="background: #584A3B"><span class="slide-ph">[ Photo 5 of 5: Black community life, to come from TGI ]</span></div>
+
+</div>
+<div class="shade" aria-hidden="true"></div>
+<div class="wrap hero-in">
+<div class="frame">
+<h1 class="enter">Insightful economic solutions for community hurdles.</h1>
+<p class="hero-tag enter" style="animation-delay: .08s">A Black Community Economic Think Tank · Since 2023</p>
+<p class="hero-lede enter" style="animation-delay: .14s">We propose and promote solutions that help Black communities overcome systemic economic barriers, using tools and methods generated from within the community itself.</p>
+<div class="hero-actions enter" style="animation-delay: .2s; display: flex; flex-wrap: wrap; gap: 14px">
+<a href="about.html" class="btn btn-light">Read our mission</a>
+<a href="bulletin-board.html" class="btn btn-line">Visit the Bulletin Board</a>
+</div>
+<div class="controls enter" style="animation-delay: .26s">
+<button type="button" class="ctl" onclick="" aria-label="Pause slideshow">Pause</button>
+<div class="dots" role="group" aria-label="Choose a photo">
+
+<button type="button" class="dot" onclick="" aria-label="Show photo 1 of 5" aria-current="true"><span></span></button>
+
+<button type="button" class="dot" onclick="" aria-label="Show photo 2 of 5" aria-current="false"><span></span></button>
+
+<button type="button" class="dot" onclick="" aria-label="Show photo 3 of 5" aria-current="false"><span></span></button>
+
+<button type="button" class="dot" onclick="" aria-label="Show photo 4 of 5" aria-current="false"><span></span></button>
+
+<button type="button" class="dot" onclick="" aria-label="Show photo 5 of 5" aria-current="false"><span></span></button>
+
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section aria-label="Who we are" style="padding: 128px 0 120px">
+<div class="wrap">
+<h2 class="wh">
+
+<span class="wh-line"><span class="w" style="--to: #1F1A15; animation-range: cover 34.0% cover 39.0%;">We</span> <span class="w" style="--to: #1F1A15; animation-range: cover 34.9% cover 39.9%;">are</span> <span class="w" style="--to: #1F1A15; animation-range: cover 35.8% cover 40.8%;">not</span> <span class="w" style="--to: #1F1A15; animation-range: cover 36.7% cover 41.7%;">from</span> <span class="w" style="--to: #1F1A15; animation-range: cover 37.6% cover 42.6%;">the</span> <span class="w" style="--to: #1F1A15; animation-range: cover 38.5% cover 43.5%;">connected</span> <span class="w" style="--to: #1F1A15; animation-range: cover 39.4% cover 44.4%;">corridors</span> <span class="w" style="--to: #1F1A15; animation-range: cover 40.3% cover 45.3%;">of</span> <span class="w" style="--to: #1F1A15; animation-range: cover 41.2% cover 46.2%;">Washington,</span> <span class="w" style="--to: #1F1A15; animation-range: cover 42.1% cover 47.1%;">DC.</span> </span>
+
+<span class="wh-line"><span class="w" style="--to: #1F1A15; animation-range: cover 43.0% cover 48.0%;">We</span> <span class="w" style="--to: #1F1A15; animation-range: cover 43.9% cover 48.9%;">are</span> <span class="w" style="--to: #1F1A15; animation-range: cover 44.8% cover 49.8%;">not</span> <span class="w" style="--to: #1F1A15; animation-range: cover 45.7% cover 50.7%;">from</span> <span class="w" style="--to: #1F1A15; animation-range: cover 46.6% cover 51.6%;">the</span> <span class="w" style="--to: #1F1A15; animation-range: cover 47.5% cover 52.5%;">corporate</span> <span class="w" style="--to: #1F1A15; animation-range: cover 48.4% cover 53.4%;">corridors</span> <span class="w" style="--to: #1F1A15; animation-range: cover 49.3% cover 54.3%;">of</span> <span class="w" style="--to: #1F1A15; animation-range: cover 50.2% cover 55.2%;">Wall</span> <span class="w" style="--to: #1F1A15; animation-range: cover 51.1% cover 56.1%;">Street.</span> </span>
+
+<span class="wh-line"><span class="w" style="--to: #1F1A15; animation-range: cover 52.0% cover 57.0%;">We</span> <span class="w" style="--to: #1F1A15; animation-range: cover 52.9% cover 57.9%;">are</span> <span class="w" style="--to: #1F1A15; animation-range: cover 53.8% cover 58.8%;">from</span> <span class="w" style="--to: #1F1A15; animation-range: cover 54.7% cover 59.7%;">the</span> <span class="w" style="--to: #0E4D2C; animation-range: cover 55.6% cover 60.6%; font-style: italic;">community,</span> <span class="w" style="--to: #1F1A15; animation-range: cover 56.5% cover 61.5%;">for</span> <span class="w" style="--to: #1F1A15; animation-range: cover 57.4% cover 62.4%;">the</span> <span class="w" style="--to: #0E4D2C; animation-range: cover 58.3% cover 63.3%; font-style: italic;">community.</span> </span>
+
+</h2>
+</div>
+</section>
+
+<section aria-labelledby="corridors-h" style="padding: 0 0 120px">
+<div class="wrap">
+<hr class="double">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 48px; padding: 40px 0 36px">
+<h2 id="corridors-h" style="margin: 0; font: 400 clamp(30px, 3.2vw, 44px)/1.15 var(--serif); letter-spacing: -0.015em; max-width: 16ch">Corridors of Black enterprise</h2>
+<p style="margin: 0; max-width: 44ch; color: #5A4B3B">Five historic Black business districts, from Atlanta to Harlem.</p>
+</div>
+<div class="strip">
+<figure class="tile" tabindex="0" aria-label="Sweet Auburn, Atlanta, Georgia" style="margin: 0; background: #B9A27E"><img class="tile-img" src="assets/sweet_auburn_1.png" alt="Sweet Auburn, Atlanta, Georgia"><figcaption class="tile-cap"><span class="tile-name">Sweet Auburn</span><span class="tile-more">Atlanta, Georgia</span></figcaption></figure>
+<figure class="tile" tabindex="0" aria-label="Nubian Square, Roxbury, Boston, Massachusetts" style="margin: 0; background: #8E7B5F"><img class="tile-img" src="assets/nubian-square-2.jpg" alt="Nubian Square, Roxbury, Boston, Massachusetts"><figcaption class="tile-cap"><span class="tile-name">Nubian Square</span><span class="tile-more">Roxbury, Boston, Massachusetts</span></figcaption></figure>
+<figure class="tile" tabindex="0" aria-label="U Street, Washington, DC" style="margin: 0; background: #A58C6A"><img class="tile-img" src="assets/u-street-1.webp" alt="U Street Washington, DC"><figcaption class="tile-cap"><span class="tile-name">U Street</span><span class="tile-more">Washington, DC</span></figcaption></figure>
+<figure class="tile" tabindex="0" aria-label="Third Ward, Houston, Texas" style="margin: 0; background: #96825F"><figcaption class="tile-cap"><span class="tile-name">Third Ward</span><span class="tile-more">Houston, Texas</span></figcaption></figure>
+<figure class="tile" tabindex="0" aria-label="125th Street, Harlem, New York" style="margin: 0; background: #AD9273"><img class="tile-img" src="assets/125th_street_NY_1.png" alt="125th Street Harlem, NY"><figcaption class="tile-cap"><span class="tile-name">125th Street</span><span class="tile-more">Harlem, New York</span></figcaption></figure>
+</div>
+</div>
+</section>
+
+
+<section aria-labelledby="mission-h" style="background: #F5EEE2; border-top: 1px solid #CBB99A; border-bottom: 1px solid #CBB99A">
+<div class="wrap" style="padding-top: 104px; padding-bottom: 104px; display: flex; flex-wrap: wrap; gap: 56px 72px; align-items: center">
+<div class="plate" style="flex: 1 1 420px; min-width: 0; height: 420px">[ Photo: The Embrace, the Martin Luther King Jr. and Coretta Scott King memorial on Boston Common ]</div>
+<div style="flex: 1 1 440px; min-width: 0">
+<h2 id="mission-h" style="margin: 0 0 22px; font: 400 clamp(30px, 3.2vw, 44px)/1.15 var(--serif); letter-spacing: -0.015em; max-width: 20ch">Grassroots upward mobility, generated from within</h2>
+<p style="margin: 0 0 30px; color: #3A3027; max-width: 52ch">Our approach leans toward solutions built from tools and methods the Black community can generate itself, rather than public policy solutions that are often hard to attain because of factors outside the community's control.</p>
+<a href="about.html" class="btn btn-ghost">Meet our team</a>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="support-h" style="padding: 96px 0 104px">
+<div class="wrap" style="display: flex; flex-wrap: wrap; gap: 20px 48px; align-items: baseline; justify-content: space-between">
+<h2 id="support-h" style="margin: 0; font: 400 clamp(26px, 2.6vw, 34px)/1.2 var(--serif); letter-spacing: -0.012em">Support community-built economics</h2>
+<p style="margin: 0; color: #5A4B3B; max-width: 58ch">The Grapevine Institute is an IRS-recognized 501(c)(3) nonprofit. <a href="donations.html" style="font-weight: 500">See ways to give</a></p>
+</div>
+</section>
+</main>
+
+<footer class="foot">
+<div class="wrap foot-in">
+<div style="flex: 1 1 300px">
+<p class="foot-name">The Grapevine Institute</p>
+<p>400 Trade Center Executive Suites, Suite 5900<br>Woburn, MA 01801</p>
+</div>
+<nav class="foot-col" aria-label="Footer">
+<h2 class="place">Pages</h2>
+<a href="about.html">About</a><a href="bulletin-board.html">Bulletin Board</a><a href="donations.html">Donations</a><a href="contact.html">Contact</a>
+</nav>
+<nav class="foot-col" aria-label="Social">
+<h2 class="place">Follow</h2>
+<a href="#social">[Facebook link]</a><a href="#social">[X link]</a><a href="#social">[LinkedIn link]</a>
+</nav>
+</div>
+<div class="wrap"><p class="foot-base" style="margin: 0">© 2026 The Grapevine Institute. All rights reserved.</p></div>
+</footer>
+
+</div>
+</body>
+</html>

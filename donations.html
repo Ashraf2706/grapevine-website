@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support the Institute | The Grapevine Institute</title>
+<meta name="description" content="Give once or monthly to The Grapevine Institute, an IRS-recognized 501(c)(3) nonprofit, or give by check.">
+<meta name="theme-color" content="#EFE6D6">
+<link rel="icon" type="image/png" href="assets/elephant.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..600&amp;family=Libre+Franklin:wght@400..600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/shared.css">
+<style>
+.page-h{margin:0;font:400 clamp(40px,5vw,68px)/1.05 var(--serif);letter-spacing:-0.022em}
+.form{background:#F5EEE2;border:1px solid #CBB99A;border-radius:3px;padding:40px;box-sizing:border-box}
+.seg{display:inline-flex;border:1px solid #0E4D2C;border-radius:3px;overflow:hidden;margin-bottom:30px}
+.seg button{height:46px;padding:0 26px;border:0;font:500 16px/1 var(--sans);cursor:pointer;transition:background-color .16s ease,color .16s ease}
+.seg button[aria-checked="true"]{background:#0E4D2C;color:#F5EEE2}
+.seg button[aria-checked="false"]{background:transparent;color:#0E4D2C}
+.seg button[aria-checked="false"]:hover{color:#9E2A1F}
+.tiers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:24px}
+.tier{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:18px 20px;border-radius:3px;cursor:pointer;text-align:left;font-family:inherit;transition:background-color .16s ease,border-color .16s ease,transform .16s var(--ease)}
+.tier:active{transform:scale(.98)}
+.tier[aria-pressed="true"]{background:#E6D9C3;border:2px solid #0E4D2C;padding:17px 19px}
+.tier[aria-pressed="false"]{background:#EFE6D6;border:1px solid #CBB99A}
+.tier[aria-pressed="false"]:hover{border-color:#9E2A1F}
+.tier[aria-pressed="false"]:hover .tier-name{color:#9E2A1F}
+.tier-amt{font:600 30px/1.1 var(--serif);color:#1F1A15;font-variant-numeric:lining-nums}
+.tier-per{font:400 15px/1 var(--sans);color:#5A4B3B}
+.tier-name{font:500 14px/1.3 var(--sans);color:#5A4B3B}
+.amount{display:flex;align-items:center;gap:6px;background:#EFE6D6;border:1px solid #8C7A63;border-radius:3px;padding:0 14px;height:52px;max-width:260px;box-sizing:border-box}
+.amount:focus-within{outline:2px solid #1F1A15;outline-offset:2px;box-shadow:0 0 0 5px #E8B32A}
+.amount input{border:0;background:transparent;font:400 18px/1 var(--sans);color:#1F1A15;width:100%;outline:none}
+.amount input::placeholder{color:#6E5C47}
+.err{margin:8px 0 0;font:500 15px/1.4 var(--sans);color:#9E2A1F;animation:errin .15s ease-out both}
+@keyframes errin{from{opacity:0}}
+.summary{display:flex;align-items:baseline;gap:10px;margin:28px 0 18px;padding-top:22px;border-top:1px solid #CBB99A;font:400 16px/1.3 var(--sans);color:#5A4B3B}
+.summary i{flex:1;border-bottom:1px dotted #8C7A63;transform:translateY(-4px)}
+.summary strong{font:600 22px/1 var(--serif);color:#1F1A15}
+@media (max-width:900px){
+  .nav{order:3;width:100%;margin-left:0;overflow-x:auto;gap:18px}
+  .brand-tag{display:none}
+}
+@media (max-width:700px){
+  .wrap{padding:0 20px}
+  .brand{flex:1 1 0;min-width:0;gap:10px}
+  .nav{gap:12px;justify-content:space-between}
+  .coin{width:48px;height:48px;padding:3px}
+  .brand-name{font-size:17px}
+  .btn-sm{padding:0 16px}
+  .nav a{font-size:14px}
+  .form{padding:24px 20px}
+  .seg{display:flex}
+  .seg button{flex:1}
+  .amount{max-width:none}
+}
+@media (prefers-reduced-motion: reduce){
+  .enter,.err{animation:none}
+  .btn,.nav a,.tier,.seg button{transition:none}
+}
+</style>
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<div style="background: #EFE6D6; color: #1F1A15; font-family: var(--sans); font-size: 18px; line-height: 1.6">
+
+<header class="mast">
+<div class="wrap mast-in">
+<a href="index.html" class="brand">
+<span class="coin"><span class="coin-in"><img src="assets/elephant.png" alt=""></span></span>
+<span class="brand-txt"><span class="brand-name">The Grapevine Institute</span><span class="brand-tag">A Black Community Economic Think Tank · Since 2023</span></span>
+</a>
+<nav class="nav" aria-label="Main">
+<a href="index.html">Home</a>
+<a href="bulletin-board.html">Bulletin Board</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+</nav>
+<a href="donations.html" class="btn btn-sm" aria-current="page">Donate</a>
+</div>
+</header>
+
+<main>
+<section aria-labelledby="page-h" style="padding: 88px 0 48px">
+<div class="wrap">
+<h1 id="page-h" class="page-h enter">Support the Institute</h1>
+<p class="enter" style="animation-delay: .08s; margin: 22px 0 0; font-size: 20px; color: #5A4B3B; max-width: 56ch">Every gift supports research and solutions built for and by our communities. Give once or monthly.</p>
+</div>
+</section>
+
+<section aria-label="Donation options" style="padding: 0 0 120px">
+<div class="wrap">
+<hr class="double">
+<div style="display: flex; flex-wrap: wrap; gap: 40px 64px; padding-top: 48px; align-items: flex-start">
+
+<div class="form" style="flex: 3 1 520px; min-width: 0">
+<div class="seg" role="radiogroup" aria-label="How often">
+<button type="button" role="radio" aria-checked="true" onclick="">One-time</button>
+<button type="button" role="radio" aria-checked="false" onclick="">Monthly</button>
+</div>
+<div class="tiers" role="group" aria-label="Gift amount">
+
+<button type="button" class="tier" aria-pressed="false" onclick="">
+<span><span class="tier-amt">$25</span> <span class="tier-per"></span></span>
+<span class="tier-name">Team Donor</span>
+</button>
+
+<button type="button" class="tier" aria-pressed="true" onclick="">
+<span><span class="tier-amt">$50</span> <span class="tier-per"></span></span>
+<span class="tier-name">Sustaining Donor</span>
+</button>
+
+<button type="button" class="tier" aria-pressed="false" onclick="">
+<span><span class="tier-amt">$100</span> <span class="tier-per"></span></span>
+<span class="tier-name">Platinum Donor</span>
+</button>
+
+<button type="button" class="tier" aria-pressed="false" onclick="">
+<span><span class="tier-amt">$500</span> <span class="tier-per"></span></span>
+<span class="tier-name">Honorary Founding Donor</span>
+</button>
+
+</div>
+<label for="custom-amt" style="display: block; margin-bottom: 8px; font: 500 15px/1.3 var(--sans); color: #1F1A15">Or enter another amount</label>
+<div class="amount">
+<span aria-hidden="true" style="font-size: 18px; color: #5A4B3B">$</span>
+<input id="custom-amt" type="text" inputmode="decimal" autocomplete="off" placeholder="Amount in dollars" value="" onchange="" aria-invalid="false" aria-describedby="custom-err">
+</div>
+<div data-if="showErr" hidden="">
+<p class="err" id="custom-err">Enter an amount of $1 or more, in numbers only.</p>
+</div>
+<p class="summary" aria-live="polite"><span>Your gift</span><i></i><strong>$50 once</strong></p>
+<button type="button" class="btn" style="width: 100%; height: 56px; font-size: 17px">Continue to secure payment</button>
+<p style="margin: 14px 0 0; font: 400 15px/1.5 var(--sans); color: #5A4B3B">Payment is processed securely by our payment partner. [Provider name and card options appear here.] The Grapevine Institute is an IRS-recognized 501(c)(3) nonprofit.</p>
+</div>
+
+<aside aria-labelledby="check-h" style="flex: 2 1 320px; min-width: 0">
+<h2 id="check-h" style="margin: 0 0 14px; font: 400 30px/1.2 var(--serif); letter-spacing: -0.012em">Give by check</h2>
+<p style="margin: 0 0 18px; color: #3A3027">Checks should be made out to <strong>The Grapevine Institute</strong> and sent to:</p>
+<p style="margin: 0 0 28px; padding: 18px 0; border-top: 1px solid #CBB99A; border-bottom: 1px solid #CBB99A; font: 400 19px/1.5 var(--serif); color: #1F1A15">400 Trade Center Executive Suites, Suite 5900<br>Woburn, MA 01801</p>
+<p style="margin: 0; font-size: 16px; color: #5A4B3B">The Grapevine Institute is an IRS-recognized 501(c)(3) nonprofit. Donations are tax-deductible to the extent allowed by law.</p>
+</aside>
+
+</div>
+</div>
+</section>
+</main>
+
+<footer class="foot">
+<div class="wrap foot-in">
+<div style="flex: 1 1 300px">
+<p class="foot-name">The Grapevine Institute</p>
+<p>400 Trade Center Executive Suites, Suite 5900<br>Woburn, MA 01801</p>
+</div>
+<nav class="foot-col" aria-label="Footer">
+<h2 class="place">Pages</h2>
+<a href="about.html">About</a><a href="bulletin-board.html">Bulletin Board</a><a href="donations.html">Donations</a><a href="contact.html">Contact</a>
+</nav>
+<nav class="foot-col" aria-label="Social">
+<h2 class="place">Follow</h2>
+<a href="#social">[Facebook link]</a><a href="#social">[X link]</a><a href="#social">[LinkedIn link]</a>
+</nav>
+</div>
+<div class="wrap"><p class="foot-base" style="margin: 0">© 2026 The Grapevine Institute. All rights reserved.</p></div>
+</footer>
+
+</div>
+</body>
+</html>
