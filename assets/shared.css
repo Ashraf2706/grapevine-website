@@ -7,24 +7,24 @@ a:hover{color:#9E2A1F;text-decoration-color:#9E2A1F}
 :focus-visible{outline:2px solid #1F1A15;outline-offset:2px;box-shadow:0 0 0 5px #E8B32A}
 .wrap{max-width:1200px;margin:0 auto;padding:0 32px;box-sizing:border-box}
 .mast{background:#EFE6D6;border-bottom:1px solid #CBB99A}
-.mast-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 28px;padding-top:14px;padding-bottom:14px}
-.brand{display:flex;align-items:center;gap:14px;text-decoration:none;color:#1F1A15;min-height:44px}
+.mast-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 32px;padding-top:20px;padding-bottom:20px}
+.brand{display:flex;align-items:center;gap:18px;text-decoration:none;color:#1F1A15;min-height:44px}
 .brand:hover{color:#1F1A15}
-.coin{width:56px;height:56px;border-radius:50%;background:#0E4D2C;padding:4px;box-sizing:border-box;flex:none}
+.coin{width:88px;height:88px;border-radius:50%;background:#0E4D2C;padding:6px;box-sizing:border-box;flex:none}
 .coin-in{display:flex;width:100%;height:100%;border-radius:50%;border:1.5px solid #E8B32A;background:#F5EEE2;align-items:center;justify-content:center;box-sizing:border-box}
 .coin-in img{width:80%;height:80%;object-fit:contain}
 .brand-txt{display:flex;flex-direction:column;gap:2px}
-.brand-name{font:600 20px/1.15 var(--serif)}
-.brand-tag{font:400 13px/1.3 var(--sans);color:#5A4B3B}
-.nav{display:flex;align-items:center;gap:26px;margin-left:auto}
-.nav a{font:500 15px/1 var(--sans);color:#1F1A15;text-decoration:none;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center;border-bottom:2px solid transparent;transition:border-color .2s ease,color .2s ease}
+.brand-name{font:600 28px/1.15 var(--serif)}
+.brand-tag{font:400 16px/1.3 var(--sans);color:#5A4B3B}
+.nav{display:flex;align-items:center;gap:34px;margin-left:auto}
+.nav a{font:500 18px/1 var(--sans);color:#1F1A15;text-decoration:none;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center;border-bottom:2px solid transparent;transition:border-color .2s ease,color .2s ease}
 .nav a:hover{color:#9E2A1F;border-bottom-color:#9E2A1F}
 .nav a[aria-current="page"],.nav a[aria-current="page"]:hover{color:#1F1A15;border-bottom-color:#0E4D2C}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:50px;padding:0 24px;border-radius:3px;background:#0E4D2C;color:#F5EEE2;font:500 16px/1 var(--sans);text-decoration:none;border:1px solid #0E4D2C;cursor:pointer;box-sizing:border-box;transition:background-color .16s ease,border-color .16s ease,color .16s ease,transform .16s var(--ease)}
 .btn:hover{background:#9E2A1F;border-color:#9E2A1F;color:#F5EEE2}
 .btn[aria-current="page"],.btn[aria-current="page"]:hover{background:#0E4D2C;border-color:#0E4D2C}
 .btn:active{transform:scale(.97)}
-.btn-sm{height:46px;padding:0 20px;font-size:15px}
+.btn-sm{height:56px;padding:0 28px;font-size:18px}
 .btn-ghost{background:transparent;color:#0E4D2C}
 .btn-ghost:hover{background:transparent;border-color:#9E2A1F;color:#9E2A1F}
 .place{font:600 12px/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#5A4B3B}
@@ -41,3 +41,22 @@ a:hover{color:#9E2A1F;text-decoration-color:#9E2A1F}
 .enter{animation:rise .7s var(--ease) both}
 .btn:disabled{background:#8C7A63;border-color:#8C7A63;color:#F5EEE2;cursor:not-allowed;transform:none}
 [hidden]{display:none !important}
+@media (max-width:1180px){
+  .coin{width:72px;height:72px;padding:5px}
+  .brand-name{font-size:24px}
+  .nav{gap:26px}
+  .nav a{font-size:17px}
+  .brand-tag{display:none}
+}
+/* Green footer */
+.foot{background:#0E4D2C;border-top:4px solid #E8B32A}
+.foot-in{color:#D9D4CA}
+.foot-name{color:#FFFFFF}
+.foot .place{color:#CFC6B6}
+.foot a{color:#F5EEE2}
+.foot a:hover{color:#9E2A1F;text-decoration-color:#E8B32A}
+.foot :focus-visible{outline:2px solid #F5EEE2;outline-offset:2px;box-shadow:0 0 0 5px #E8B32A}
+.foot-base{color:#CFC6B6;border-top-color:rgba(245,238,226,.22)}
+.foot-col .social a{border-color:rgba(245,238,226,.45);color:#F5EEE2}
+.foot-col .social a:hover{background:#E8B32A;border-color:#E8B32A;color:#0E4D2C}
+@media (max-width:700px){.wrap.foot-in{padding-top:40px;padding-bottom:28px}}
